@@ -52,17 +52,16 @@ public class HttpServer {
 		}
 	}
 
-	public static void main(String[]args)
-	{
+	public static void main(String[] args) {
 		HttpServer webServer = new HttpServer(8000);
-		
-		CompletableFuture.runAsync(()->{
-			// Background task (e.g., logging, sending an email) 
+
+		CompletableFuture.runAsync(() -> {
+			// Background task (e.g., logging, sending an email)
 			System.out.println("Running asynchronously!");
-			webServer.start();			
-		})
-		
-		System.out.println("We will wait 10 seconds")
+			webServer.start();
+		});
+
+		System.out.println("We will wait 10 seconds");
 		try {
 			Thread.sleep(10000);
 			System.out.println("10 seconds over shutting down");
